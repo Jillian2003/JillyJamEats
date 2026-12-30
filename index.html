@@ -167,7 +167,7 @@ const views={
   const today=SLOTS.map(s=>[s,find(data.plan[t+'|'+s])]).filter(x=>x[1]);
   let planned=0;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);planned+=SLOTS.filter(s=>data.plan[iso(d)+'|'+s]).length}
   const liked=data.recipes.filter(r=>r.liked).length,newest=data.recipes[data.recipes.length-1];
-  return `<p class="brand">The Jilly Jam Eats</p>${title("What's",'cooking?')}
+  return `<p class="brand">Jilly Jam Eats</p>${title("What's",'cooking?')}
   <button class="tile hero" data-tab="plan"><small>Today</small>${today.length?today.map(([s,r])=>`<b>${s}: ${esc(r.name)}</b>`).join(''):'<b>Nothing planned yet</b>'}<small>Open meal plan</small></button>
   <div class="tiles">
   <button class="tile" data-tab="list">${icon('book')}<b>${data.recipes.length} recipe${data.recipes.length===1?'':'s'}</b><small>${liked} favorite${liked===1?'':'s'}</small></button>
