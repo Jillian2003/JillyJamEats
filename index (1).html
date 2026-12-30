@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jilly Jam">
+<meta name="theme-color" content="#DADDE0">
+<title>The Jilly Jam Eats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#DADDE0;--bg2:#BCCDDA;--card:#F2F3F3;--text:#0E0F0E;--muted:#6B7075;--sage:#637A50;--nav:#0B0B0B;--shadow:0 8px 24px rgba(30,45,60,.07);color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--bg2)}
+body{margin:0;min-height:100vh;font-family:Urbanist,system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.45;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;-webkit-tap-highlight-color:transparent}
+main{max-width:600px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 112px)}
+.brand{font-size:12px;font-weight:500;color:var(--muted);margin:0 0 6px}
+h2{font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:8px 0 20px;overflow-wrap:anywhere}
+h2 span{display:block;color:var(--muted)}
+h3{font-size:18px;font-weight:600;margin:24px 0 12px}
+p{margin:8px 0}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+button,input,select,textarea{font:inherit;color:var(--text);border:0;border-radius:999px;background:var(--card)}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font-weight:600}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input,select,textarea{width:100%;min-width:0;min-height:48px;padding:12px 18px;margin:6px 0 14px;font-size:16px;background:#fff}
+textarea{border-radius:22px;resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7075' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=file]{border-radius:22px;padding:8px;font-size:14px;color:var(--muted)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:999px;background:var(--card);color:var(--text);padding:8px 14px;margin-right:10px;cursor:pointer}
+label{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+label input,label select,label textarea{color:var(--text);font-weight:500}
+.primary{background:var(--sage);color:#fff}
+.wide{width:100%}
+.round{width:44px;height:44px;padding:0;flex:none}
+
+.card{background:var(--card);border-radius:28px;padding:18px;margin:12px 0;min-width:0;box-shadow:var(--shadow)}
+.card>b,.meal b{font-size:18px;font-weight:600}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:var(--card);border-radius:999px;padding:7px 14px;margin:0 6px 4px 0}
+.chips{display:flex;gap:8px;margin-bottom:6px}
+.chips button.on{background:var(--nav);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>button{flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top b{font-size:18px;font-weight:600}
+.searchbar{position:relative}
+.searchbar input{padding-left:50px;background:var(--card);margin-top:0}
+.searchbar .i{position:absolute;left:19px;top:14px;color:var(--muted)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;width:100%;text-align:left;border-radius:28px;padding:18px;margin:0;box-shadow:var(--shadow)}
+.tile .i{width:40px;height:40px;padding:9px;border-radius:50%;background:#fff;margin-bottom:10px}
+.tile b{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.tile small{font-size:12px;font-weight:500;color:var(--muted)}
+.hero{background:var(--sage);color:#fff;margin-bottom:12px;gap:6px}
+.hero small{color:#fff}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid p{grid-column:1/-1}
+.recipe{position:relative;background:var(--card);border-radius:28px;padding:8px;min-width:0;box-shadow:var(--shadow)}
+.shot{position:relative}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;display:block}
+.blank{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#e4e8df,#cdd8c5);color:var(--sage)}
+.blank .i{width:44px;height:44px;stroke-width:1}
+.pill{position:absolute;top:8px;font-size:12px;font-weight:500;border-radius:999px}
+.time{left:8px;display:inline-flex;align-items:center;gap:5px;background:var(--sage);color:#fff;padding:6px 10px}
+.time .i{width:14px;height:14px}
+.fav{right:8px;z-index:2;width:36px;height:36px;min-height:36px;padding:0;background:var(--card)}
+.fav .i{width:18px;height:18px}
+.on>.i.heart,.i.heart.filled{fill:var(--sage);stroke:var(--sage)}
+.name{display:block;width:100%;min-height:44px;padding:10px 8px 6px;background:none;border-radius:0;text-align:left;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.name:active{transform:none}
+.name::after{content:"";position:absolute;inset:0;border-radius:28px}
+.note{font-size:12px;color:var(--muted);padding:0 8px 6px;margin:0}
+.big .photo{aspect-ratio:4/3}
+.big .name{font-size:18px;padding:12px 10px 8px}
+.detail{margin-bottom:14px}
+.detail .photo{aspect-ratio:1/1;max-height:420px;border-radius:28px}
+.detail .pill{top:14px;left:14px;padding:8px 14px}
+
+.weeknav{display:flex;align-items:center;gap:8px}
+.weeknav input{margin:0;text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.week button{flex-direction:column;gap:0;padding:10px 0 8px;min-width:0;line-height:1.3}
+.week small{font-size:12px;font-weight:500;color:var(--muted)}
+.week i{width:5px;height:5px;border-radius:50%;margin-top:4px;background:transparent}
+.week .has i{background:var(--sage)}
+.week .on{background:var(--sage);color:#fff}
+.week .on small{color:#fff}
+.week .on.has i{background:#fff}
+.meal{display:flex;gap:10px;align-items:flex-end}
+.meal label{flex:1;min-width:0}
+.meal b{display:block;color:var(--text)}
+.meal select{margin:8px 0 0}
+.meal button{width:48px;height:48px;padding:0;flex:none;background:#fff}
+.meal button.primary{background:var(--sage)}
+
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:4px;background:var(--nav);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:10}
+nav button{gap:0;padding:0;min-width:46px;height:46px;background:#fff;font-size:12px;font-weight:600}
+nav button span{display:none}
+nav button.on{background:var(--sage);color:#fff;padding:0 16px 0 3px;gap:8px}
+nav button.on .i{width:40px;height:40px;padding:10px;border-radius:50%;background:#fff;color:var(--text)}
+nav button.on span{display:inline}
+@media(max-width:340px){nav{gap:2px;padding:4px}nav button{min-width:44px}nav button.on{padding-right:10px}}
+#toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 86px);left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;font-size:12px;padding:10px 18px;border-radius:999px;display:none;white-space:nowrap;z-index:11}
+</style>
+</head>
+<body>
+<main>
+<div id="view"></div>
+</main>
+<div id="toast" role="status"></div>
+<nav aria-label="Main"></nav>
+<script>
+const KEY='jje-v1';
+let data={recipes:[],plan:{},done:{}};
+try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
+data.done=data.done||{};
+let openId=null,tab='home',editing=null,day=new Date(new Date().setHours(12,0,0,0)),last=null,favOnly=false,toastTimer;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2000)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('Could not save on this device');return false}}
+const find=id=>data.recipes.find(r=>r.id===id);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const words=s=>s.toLowerCase().split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+
+// Lucide icons (ISC license), drawn inline so they work offline.
+const ICONS={
+ home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ book:'<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+ sparkles:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+ calendar:'<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+ plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+ heart:'<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ pot:'<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ left:'<path d="m15 18-6-6 6-6"/>',
+ right:'<path d="m9 18 6-6-6-6"/>',
+ pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+ trash:'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ search:'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+ download:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+ shuffle:'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>'
+};
+const icon=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const title=(a,b)=>`<h2><span>${a}</span>${b}</h2>`;
+const SLOTS=['Breakfast','Lunch','Dinner','Snack'];
+
+const picture=r=>r.photo?`<img class="photo" src="${esc(r.photo)}" alt="">`:`<div class="photo blank">${icon('pot')}</div>`;
+const timePill=r=>`<span class="pill time">${icon('clock')}${esc(r.time)} min</span>`;
+const heart=(r,c)=>`<button class="${c}${r.liked?' on':''}" data-act="like" data-id="${esc(r.id)}" aria-pressed="${!!r.liked}" aria-label="Favorite ${esc(r.name)}">${icon('heart','heart')}</button>`;
+function card(r,cls='',extra=''){
+ return `<div class="recipe ${cls}"><div class="shot">${picture(r)}${timePill(r)}${heart(r,'pill fav')}</div><button class="name" data-open="${esc(r.id)}">${esc(r.name)}</button>${extra}</div>`;
+}
+const views={
+ home:()=>{
+  const now=new Date(),t=iso(now);
+  const today=SLOTS.map(s=>[s,find(data.plan[t+'|'+s])]).filter(x=>x[1]);
+  let planned=0;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);planned+=SLOTS.filter(s=>data.plan[iso(d)+'|'+s]).length}
+  const liked=data.recipes.filter(r=>r.liked).length,newest=data.recipes[data.recipes.length-1];
+  return `<p class="brand">The Jilly Jam Eats</p>${title("What's",'cooking?')}
+  <button class="tile hero" data-tab="plan"><small>Today</small>${today.length?today.map(([s,r])=>`<b>${s}: ${esc(r.name)}</b>`).join(''):'<b>Nothing planned yet</b>'}<small>Open meal plan</small></button>
+  <div class="tiles">
+  <button class="tile" data-tab="list">${icon('book')}<b>${data.recipes.length} recipe${data.recipes.length===1?'':'s'}</b><small>${liked} favorite${liked===1?'':'s'}</small></button>
+  <button class="tile" data-tab="plan">${icon('calendar')}<b>${planned} meal${planned===1?'':'s'}</b><small>Next 7 days</small></button>
+  <button class="tile" data-tab="pick">${icon('sparkles')}<b>Decide</b><small>By time and ingredients</small></button>
+  <button class="tile" data-tab="add">${icon('plus')}<b>Add</b><small>Save a new recipe</small></button></div>
+  ${newest?'<h3>Latest recipe</h3>'+card(newest,'big'):''}`},
+ detail:()=>{const r=find(openId);return `<div class="top"><button class="round" data-tab="list" aria-label="Back to recipes">${icon('left')}</button><b>Details</b>${heart(r,'round')}</div>
+  <div class="shot detail">${picture(r)}${timePill(r)}</div>
+  ${title('Recipe',esc(r.name))}
+  <span class="chip">Made ${+r.made||0}x</span>
+  <div class="card"><b>Ingredients</b><p class="pre">${esc(r.ingredients)}</p></div><div class="card"><b>Steps</b><p class="pre">${esc(r.steps)}</p></div>
+  <button class="primary wide" data-act="made" data-id="${esc(r.id)}">${icon('check')}I made this</button>
+  <div class="row"><button data-act="edit" data-id="${esc(r.id)}">${icon('pencil')}Edit</button><button data-act="del" data-id="${esc(r.id)}">${icon('trash')}Delete</button></div>`},
+ pick:()=>`${title('What should','I cook?')}<div class="card">
+  <label>Time I have<select id="max"><option value="9999">Any</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></label>
+  <label>Ingredients I have (separate with commas)<input id="have" placeholder="chicken, rice, garlic"></label>
+  <button class="primary wide" data-act="suggest">${icon('sparkles')}Suggest one</button></div><div id="result"></div>`,
+ list:()=>`${title('My','recipes')}<div class="searchbar">${icon('search')}<input id="search" placeholder="Search name or ingredient" aria-label="Search recipes"></div>
+  <div class="chips"><button data-act="all" class="${favOnly?'':'on'}" aria-pressed="${!favOnly}">All</button><button data-act="fav" class="${favOnly?'on':''}" aria-pressed="${favOnly}">Favorites</button></div>
+  <h3>${favOnly?'Favorite recipes':'All recipes'}</h3><div id="items" class="grid"></div>
+  <div class="card"><b>Backup</b><p>Recipes are saved only in this browser. Back them up often.</p><button class="primary wide" data-act="export">${icon('download')}Export backup</button><div class="row"></div><label>Restore a backup (replaces everything)<input type="file" id="import" accept=".json"></label></div>`,
+ add:()=>{const r=find(editing)||{};return `${title(r.id?'Edit':'Add',r.id?'your recipe':'a recipe')}<form id="form" class="card">
+  <label>Name<input name="name" required value="${esc(r.name)}"></label>
+  <label>Photo (optional)<input type="file" id="photo" accept="image/*"></label>
+  <label>Total minutes<input name="time" type="number" inputmode="numeric" min="1" required value="${esc(r.time)}"></label>
+  <label>Ingredients (one per line)<textarea name="ingredients" rows="6" required>${esc(r.ingredients)}</textarea></label>
+  <label>Steps<textarea name="steps" rows="6">${esc(r.steps)}</textarea></label>
+  <button class="primary wide">${icon('check')}Save recipe</button></form>`},
+ plan:()=>{
+  const start=new Date(day);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  let h=`${title('Your','meal plan')}<div class="weeknav"><button class="round" data-act="prev" aria-label="Previous week">${icon('left')}</button><input type="date" id="jump" value="${iso(day)}" aria-label="Jump to date"><button class="round" data-act="next" aria-label="Next week">${icon('right')}</button></div><div class="week">`;
+  for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);const k=iso(d);
+   const has=SLOTS.some(s=>data.plan[k+'|'+s]);
+   h+=`<button data-day="${k}" class="${k===iso(day)?'on':''}${has?' has':''}" aria-label="${d.toDateString()}${has?', has meals':''}"><small>${'MTWTFSS'[i]}</small>${d.getDate()}<i></i></button>`}
+  h+=`</div><h3>${day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>`;
+  for(const s of SLOTS){const k=iso(day)+'|'+s,done=data.done[k];
+   h+=`<div class="card meal"><label><b>${s}</b><select data-key="${k}">${options(data.plan[k])}</select></label>${data.plan[k]?`<button data-done="${k}" class="${done?'primary':''}" aria-label="Mark ${s} eaten" aria-pressed="${!!done}">${icon('check')}</button>`:''}</div>`}
+  return h+`<h3>Meal prep</h3><div class="card"><p>Put one recipe on several days.</p><label>Recipe<select id="prep">${options('')}</select></label><label>Meal<select id="slot">${SLOTS.map(s=>`<option${s==='Lunch'?' selected':''}>${s}</option>`).join('')}</select></label><label>How many days, starting ${day.toLocaleDateString('en-US',{month:'short',day:'numeric'})}<input type="number" inputmode="numeric" id="days" min="1" max="7" value="3"></label><button class="primary wide" data-act="prep">${icon('calendar')}Add to calendar</button></div>`}
+};
+function options(sel){return '<option value="">Nothing yet</option>'+data.recipes.map(r=>`<option value="${esc(r.id)}"${r.id===sel?' selected':''}>${esc(r.name)}</option>`).join('')}
+function items(){
+ const q=$('#search').value.toLowerCase();
+ const l=data.recipes.filter(r=>(!favOnly||r.liked)&&(r.name+' '+r.ingredients).toLowerCase().includes(q));
+ $('#items').innerHTML=l.map(r=>card(r)).join('')||'<p>No recipes found. Tap Add to save one.</p>';
+}
+function suggest(){
+ const max=+$('#max').value,have=words($('#have').value);
+ let l=data.recipes.filter(r=>r.time<=max).map(r=>({r,hits:have.filter(h=>r.ingredients.toLowerCase().includes(h))}));
+ if(have.length)l=l.filter(x=>x.hits.length);
+ if(!l.length){$('#result').innerHTML='<p>Nothing matches yet. Try more time, fewer ingredients, or add a recipe.</p>';return}
+ if(l.length>1)l=l.filter(x=>x.r.id!==last);
+ // Favor ingredient matches, liked recipes, and ones not made in 2+ weeks.
+ const score=x=>x.hits.length*3+(x.r.liked?2:0)+(x.r.lastMade&&Date.now()-x.r.lastMade>12096e5?1:0)+Math.random()*2;
+ const b=l.map(x=>({...x,s:score(x)})).sort((a,c)=>c.s-a.s)[0];
+ last=b.r.id;
+ $('#result').innerHTML='<h3>Try this</h3>'+card(b.r,'big',b.hits.length?`<p class="note">Uses your ${esc(b.hits.join(', '))}</p>`:'')+`<div class="row"><button data-act="suggest">${icon('shuffle')}Show me another</button></div>`;
+}
+const NAV=[['home','Home','home'],['list','Recipes','book'],['pick','Decide','sparkles'],['plan','Plan','calendar'],['add','Add','plus']];
+$('nav').innerHTML=NAV.map(([t,label,i])=>`<button data-tab="${t}" aria-label="${label}">${icon(i)}<span>${label}</span></button>`).join('');
+function render(){
+ $('#view').innerHTML=views[tab]();
+ const current=tab==='detail'?'list':tab;
+ document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.tab===current;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(tab==='list')items();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open){openId=b.dataset.open;tab='detail';render();scrollTo(0,0);return}
+ if(b.dataset.day){day=new Date(b.dataset.day+'T12:00');render();return}
+ if(b.dataset.done){const k=b.dataset.done;if(data.done[k])delete data.done[k];else data.done[k]=1;save();render();return}
+ if(b.dataset.tab){tab=b.dataset.tab;editing=null;render();scrollTo(0,0);return}
+ const a=b.dataset.act,r=find(b.dataset.id);
+ if(a==='suggest')suggest();
+ if(a==='fav'){favOnly=true;render()}
+ if(a==='all'){favOnly=false;render()}
+ if(a==='prev'){day.setDate(day.getDate()-7);render()}
+ if(a==='next'){day.setDate(day.getDate()+7);render()}
+ if(a==='made'){r.made=(r.made||0)+1;r.lastMade=Date.now();if(save())toast('Logged');if(tab==='detail')render()}
+ if(a==='like'){r.liked=!r.liked;save();b.classList.toggle('on',r.liked);b.setAttribute('aria-pressed',r.liked);if(tab==='list'&&favOnly)items()}
+ if(a==='edit'){editing=r.id;tab='add';render();scrollTo(0,0)}
+ if(a==='del'&&confirm('Delete this recipe?')){data.recipes=data.recipes.filter(x=>x!==r);for(const k in data.plan)if(data.plan[k]===r.id){delete data.plan[k];delete data.done[k]}save();tab='list';render();scrollTo(0,0)}
+ if(a==='prep'){
+  const id=$('#prep').value,from=iso(day),n=Math.min(7,+$('#days').value);
+  if(!id||!from||!(n>0)){toast('Pick a recipe, day and number of days');return}
+  for(let i=0;i<n;i++){const d=new Date(from+'T12:00');d.setDate(d.getDate()+i);const k=iso(d)+'|'+$('#slot').value;data.plan[k]=id;delete data.done[k]}
+  if(save())toast('Added');render()}
+ if(a==='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));l.download='jilly jam backup.json';l.click()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='search')items()});
+document.addEventListener('change',e=>{
+ const k=e.target.dataset.key;
+ if(e.target.id==='jump'&&e.target.value){day=new Date(e.target.value+'T12:00');render()}
+ if(k){delete data.done[k];if(e.target.value)data.plan[k]=e.target.value;else delete data.plan[k];if(save())toast('Saved');render()}
+ if(e.target.id==='import'){const f=e.target.files[0];if(f)f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.recipes)||!d.plan)throw 0;
+  d.recipes.forEach(r=>{r.id=String(r.id).replace(/[^\w-]/g,'');r.ingredients=String(r.ingredients??'')});data=d;data.done=data.done||{};save();render();toast('Restored')}).catch(()=>toast('That is not a valid backup'))}
+});
+async function shrink(file){
+ const img=await createImageBitmap(file),s=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+ c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.7)
+}
+document.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(e.target));f.time=+f.time;
+ const file=$('#photo').files[0];
+ if(file){try{f.photo=await shrink(file)}catch(x){toast('That photo could not be read');return}}
+ const before=JSON.stringify(data);
+ const r=find(editing);
+ if(r)Object.assign(r,f);else data.recipes.push({id:'r'+Date.now(),...f});
+ if(save()){editing=null;tab='list';render();scrollTo(0,0);toast('Recipe saved')}else data=JSON.parse(before);
+});
+if(!data.seeded){
+ data.seeded=true;
+ if(!data.recipes.length){
+  data.recipes.push({id:'sample',name:'Sample: Garlic Chicken Rice Bowls',time:35,liked:true,
+   ingredients:'1 1/2 lb boneless chicken thighs\n1 cup dry rice\n2 cups broccoli florets\n3 garlic cloves, minced\n2 tbsp soy sauce\n1 tbsp honey\n1 tbsp olive oil',
+   steps:'1. Cook the rice following the package directions.\n2. Cut the chicken into bite-size pieces.\n3. Heat the oil and cook the chicken until it reaches 165°F, about 8 to 10 minutes.\n4. Add the broccoli with a splash of water, cover and cook 3 minutes.\n5. Stir in the garlic, soy sauce and honey for 1 minute.\n6. Divide over rice. Refrigerate meal prep portions within 2 hours and eat within 3 to 4 days.'});
+  const d=new Date();for(let i=0;i<3;i++){data.plan[iso(d)+'|Lunch']='sample';d.setDate(d.getDate()+1)}
+ }
+ save();
+}
+render();
+</script>
+</body>
+</html>
